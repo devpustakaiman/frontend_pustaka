@@ -219,11 +219,11 @@ function FeaturedBookCard({
 
   return (
     <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 md:p-6 border border-red-100/90 shadow-sm flex flex-col justify-between relative overflow-hidden group h-full w-full">
-      <div className="grid grid-cols-12 gap-4 sm:gap-5 items-center flex-1 h-full">
+      <div className="flex flex-col md:grid md:grid-cols-12 gap-4 sm:gap-5 items-center flex-1 h-full w-full">
         
-        {/* Cover Buku Container */}
-        <div className="col-span-5 flex flex-col items-center justify-center h-full relative py-1">
-          <div className="relative w-full max-w-[190px] sm:max-w-[220px] aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-50/90 border border-gray-100 p-2 sm:p-2.5 shadow-md flex items-center justify-center my-auto group-hover:scale-[1.02] transition-transform duration-300">
+        {/* Cover Buku Container - Centered Prominent on Mobile, 5 Cols on Desktop */}
+        <div className="w-full md:col-span-5 flex flex-col items-center justify-center h-full relative py-1">
+          <div className="relative w-full max-w-[200px] xs:max-w-[220px] sm:max-w-[240px] md:max-w-[220px] aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-50/90 border border-gray-100 p-2 sm:p-2.5 shadow-md flex items-center justify-center mx-auto my-auto group-hover:scale-[1.02] transition-transform duration-300">
             <div className="absolute top-2 left-2 z-10 flex flex-col gap-1 items-start">
               <span className="bg-amber-500 text-white font-extrabold text-[8px] sm:text-[10px] uppercase px-2 py-0.5 rounded-md shadow-md tracking-wider">
                 PRE-ORDER
@@ -234,7 +234,7 @@ function FeaturedBookCard({
                 src={cover}
                 alt={book.title}
                 fill
-                sizes="(max-width: 640px) 180px, 300px"
+                sizes="(max-width: 768px) 240px, 300px"
                 className="object-contain p-1 w-full h-full drop-shadow-xs"
                 priority={priorityCover}
               />
@@ -242,8 +242,8 @@ function FeaturedBookCard({
           </div>
         </div>
 
-        {/* Kolom Kanan: Metadata, Date Block, Countdown, CTA WhatsApp */}
-        <div className="col-span-7 flex flex-col justify-between h-full space-y-2.5">
+        {/* Kolom Metadata, Date Block, Countdown, CTA WhatsApp */}
+        <div className="w-full md:col-span-7 flex flex-col justify-between h-full space-y-3 md:space-y-2.5 text-center md:text-left">
           <div className="space-y-1">
             <span className="text-[10px] sm:text-[11px] font-bold text-[#E52E2D] uppercase tracking-wider block">
               {book.category || "Literasi"}
@@ -258,9 +258,9 @@ function FeaturedBookCard({
             </p>
           </div>
 
-          <div className="space-y-2.5 pt-0.5 mt-auto">
+          <div className="space-y-2.5 pt-0.5 mt-auto w-full">
             {/* Box Tanggal Terbit */}
-            <div className="bg-[#FFF5F3] border border-red-100/90 rounded-xl p-2 sm:p-2.5 flex items-center gap-1.5 text-xs text-[#272522] font-semibold w-full">
+            <div className="bg-[#FFF5F3] border border-red-100/90 rounded-xl p-2 sm:p-2.5 flex items-center justify-center md:justify-start gap-1.5 text-xs text-[#272522] font-semibold w-full">
               <Calendar size={14} className="text-[#E52E2D] shrink-0" />
               {releaseInfo.hasValidFutureDate ? (
                 <span className="truncate">Rilis: <strong className="text-[#E52E2D]">{releaseInfo.releaseDateText}</strong></span>
@@ -272,7 +272,7 @@ function FeaturedBookCard({
             {/* Countdown Timer */}
             {releaseInfo.hasValidFutureDate && (
               <div className="w-full">
-                <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1 mb-1">
+                <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider flex items-center justify-center md:justify-start gap-1 mb-1">
                   <Clock size={11} className="text-[#E52E2D]" />
                   <span>Hitung Mundur Rilis:</span>
                 </span>
@@ -355,7 +355,7 @@ export default function UpcomingSection({ books = [], whatsappPhone }: UpcomingS
   const showArrowNav = totalCount >= 4;
 
   return (
-    <section className="w-full py-10 sm:py-14 md:py-16 bg-white">
+    <section className="w-full py-10 sm:py-14 md:py-16 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Outer Container */}
@@ -425,7 +425,7 @@ export default function UpcomingSection({ books = [], whatsappPhone }: UpcomingS
                 <FeaturedBookCard book={featuredBook} whatsappPhone={whatsappPhone} priorityCover={true} />
               </div>
 
-              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full h-full items-stretch">
+              <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4 w-full h-full items-stretch">
                 {rightGridBooks.slice(0, 2).map((book) => {
                   const cover = book.coverUrl || book.cover_url || "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=600";
                   const target = book.slug || generateSlug(book.title) || book.id;
@@ -437,7 +437,7 @@ export default function UpcomingSection({ books = [], whatsappPhone }: UpcomingS
                       className="w-full bg-white border border-red-100/90 rounded-2xl p-3 sm:p-4 flex flex-col justify-between hover:border-red-300 hover:shadow-md transition-all duration-200 group relative h-full"
                     >
                       <div>
-                        <div className="relative w-full aspect-[3/4] rounded-xl border border-gray-100 bg-neutral-50/90 p-2 mb-2.5 flex items-center justify-center overflow-hidden">
+                        <div className="relative w-full aspect-[3/4] max-h-[160px] xs:max-h-[180px] sm:max-h-none rounded-xl border border-gray-100 bg-neutral-50/90 p-2 mb-2.5 flex items-center justify-center overflow-hidden">
                           <span className="absolute top-1.5 left-1.5 z-10 bg-[#E52E2D] text-white text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md shadow-2xs">
                             SEGERA TERBIT
                           </span>
@@ -510,7 +510,7 @@ export default function UpcomingSection({ books = [], whatsappPhone }: UpcomingS
 
                 <div
                   ref={carouselRef}
-                  className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none items-stretch h-full pb-1 -mx-2 px-2 sm:mx-0 sm:px-0"
+                  className="flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none items-stretch h-full pb-1 -mx-1 px-1 sm:mx-0 sm:px-0"
                 >
                   {rightGridBooks.map((book) => {
                     const cover = book.coverUrl || book.cover_url || "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=600";
@@ -520,10 +520,10 @@ export default function UpcomingSection({ books = [], whatsappPhone }: UpcomingS
                     return (
                       <div
                         key={book.id}
-                        className="w-[160px] xs:w-[180px] sm:w-[calc((100%-2rem)/3)] shrink-0 snap-start bg-white border border-red-100/90 rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between hover:border-red-300 hover:shadow-md transition-all duration-200 group relative self-stretch"
+                        className="w-[150px] xs:w-[170px] sm:w-[calc((100%-2rem)/3)] shrink-0 snap-start bg-white border border-red-100/90 rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between hover:border-red-300 hover:shadow-md transition-all duration-200 group relative self-stretch"
                       >
                         <div>
-                          <div className="relative w-full aspect-[3/4] rounded-xl border border-gray-100 bg-neutral-50/90 p-2 mb-2 sm:mb-2.5 flex items-center justify-center overflow-hidden">
+                          <div className="relative w-full aspect-[3/4] max-h-[160px] xs:max-h-[180px] sm:max-h-none rounded-xl border border-gray-100 bg-neutral-50/90 p-2 mb-2 sm:mb-2.5 flex items-center justify-center overflow-hidden">
                             <span className="absolute top-1.5 left-1.5 z-10 bg-[#E52E2D] text-white text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md shadow-2xs">
                               SEGERA TERBIT
                             </span>
