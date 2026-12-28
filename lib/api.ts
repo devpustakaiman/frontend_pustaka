@@ -407,23 +407,18 @@ export async function submitManuscript(
     .insert([fullPayload]);
 
   if (insertError) {
-    console.warn("Full payload insert failed, trying base submission payload:", insertError.message);
-    const { error: fallbackError } = await supabase
-      .from("submissions")
-      .insert([
-        {
-          senderName: formData.senderName,
-          email: formData.email,
-          synopsis: formData.synopsis,
-          pdfDocumentUrl,
-          status: "pending",
-        },
-      ]);
-
-    if (fallbackError) {
-      console.error("Error inserting manuscript submission:", fallbackError);
-      throw fallbackError;
+    console.error("Error inserting manuscript submission:", insertError);
+    try {
+      const { error: removeError } = await supabase.storage
+        .from("naskah")
+        .remove([fileName]);
+      if (removeError) {
+        console.warn("Could not clean up uploaded manuscript file:", removeError);
+      }
+    } catch (cleanupErr) {
+      console.warn("Exception while cleaning up uploaded manuscript file:", cleanupErr);
     }
+    throw insertError;
   }
 
   return { success: true, pdfDocumentUrl };

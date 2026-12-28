@@ -194,6 +194,7 @@ export default function KirimNaskah() {
 
   const cleanRedaksiNumber = formatWaNumber(manuscriptRedaksiWa || manuscriptWhatsapp);
   const cleanConfirmationNumber = formatWaNumber(manuscriptConfirmationWa || manuscriptWhatsapp);
+  const effectiveGenre = genre === "Lain-lain" ? customGenre.trim() : genre;
 
   const handleFileValidation = (selectedFile: File | null) => {
     if (!selectedFile) {
@@ -277,8 +278,6 @@ export default function KirimNaskah() {
       return;
     }
 
-    const effectiveGenre = genre === "Lain-lain" ? customGenre.trim() : genre;
-
     setIsSubmitting(true);
     setSuccessMsg("");
     setErrorMsg("");
@@ -300,9 +299,44 @@ export default function KirimNaskah() {
       setShowSuccessModal(true);
     } catch (err: unknown) {
       console.error("Gagal mengirim naskah:", err);
-      const errorMessage =
-        err instanceof Error ? err.message : "Terjadi kesalahan saat mengirim naskah. Silakan coba lagi.";
-      setErrorMsg(errorMessage);
+      const rawMessage =
+        err instanceof Error
+          ? err.message
+          : typeof err === "object" &&
+              err !== null &&
+              "message" in err &&
+              typeof (err as { message: unknown }).message === "string"
+            ? (err as { message: string }).message
+            : "";
+
+      const normalized = rawMessage.toLowerCase();
+      let friendlyMessage = "Terjadi kesalahan saat mengirim naskah. Silakan coba beberapa saat lagi.";
+
+      if (
+        normalized.includes("size") ||
+        normalized.includes("payload too large") ||
+        normalized.includes("exceeded")
+      ) {
+        friendlyMessage = "Ukuran file naskah melebihi batas yang diizinkan (maksimal 10MB).";
+      } else if (
+        normalized.includes("mime") ||
+        normalized.includes("invalid file") ||
+        normalized.includes("file type")
+      ) {
+        friendlyMessage = "Format file naskah tidak didukung. Pastikan file berformat PDF atau DOCX.";
+      } else if (normalized.includes("network") || normalized.includes("failed to fetch")) {
+        friendlyMessage = "Koneksi internet bermasalah saat mengirim naskah. Periksa koneksi Anda lalu coba lagi.";
+      } else if (
+        normalized.includes("row-level security") ||
+        normalized.includes("permission") ||
+        normalized.includes("not authorized")
+      ) {
+        friendlyMessage = "Pengiriman naskah ditolak oleh sistem. Silakan hubungi tim redaksi melalui WhatsApp.";
+      } else if (rawMessage.trim()) {
+        friendlyMessage = `Gagal mengirim naskah: ${rawMessage.trim().split("\n")[0]}`;
+      }
+
+      setErrorMsg(friendlyMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -720,7 +754,7 @@ export default function KirimNaskah() {
             <div className="bg-gray-50 border border-gray-200/80 rounded-2xl p-4 text-left text-xs space-y-2">
               <div className="flex justify-between border-b border-gray-200 pb-1.5">
                 <span className="text-gray-500">Genre/Kategori:</span>
-                <strong className="text-gray-900">{genre}</strong>
+                <strong className="text-gray-900">{effectiveGenre || genre}</strong>
               </div>
               <div className="flex justify-between border-b border-gray-200 pb-1.5">
                 <span className="text-gray-500">Berkas Naskah:</span>
