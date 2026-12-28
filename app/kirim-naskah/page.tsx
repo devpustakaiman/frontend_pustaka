@@ -39,7 +39,7 @@ const DEFAULT_MANUSCRIPT_STEPS: ManuscriptStep[] = [
     step_number: 1,
     title: "Step 1: Kirim berkas & sinopsis lengkap",
     description:
-      "Lengkapi formulir pengiriman beserta berkas naskah lengkap (PDF/DOCX) dan sinopsis komprehensif.",
+      "Lengkapi formulir pengiriman beserta berkas naskah lengkap (PDF/DOCX/DOC) dan sinopsis komprehensif.",
   },
   {
     step_number: 2,
@@ -208,7 +208,7 @@ export default function KirimNaskah() {
     const isValidExt = allowedExtensions.some((ext) => fileNameLower.endsWith(ext));
 
     if (!isValidExt) {
-      setErrorMsg("Format file harus berupa PDF atau DOCX.");
+      setErrorMsg("Format file harus berupa PDF, DOCX, atau DOC.");
       return;
     }
 
@@ -274,7 +274,7 @@ export default function KirimNaskah() {
     }
 
     if (!file) {
-      setErrorMsg("Silakan unggah file naskah Anda (PDF / DOCX).");
+      setErrorMsg("Silakan unggah file naskah Anda (PDF / DOCX / DOC).");
       return;
     }
 
@@ -323,7 +323,7 @@ export default function KirimNaskah() {
         normalized.includes("invalid file") ||
         normalized.includes("file type")
       ) {
-        friendlyMessage = "Format file naskah tidak didukung. Pastikan file berformat PDF atau DOCX.";
+        friendlyMessage = "Format file naskah tidak didukung. Pastikan file berformat PDF, DOCX, atau DOC.";
       } else if (normalized.includes("network") || normalized.includes("failed to fetch")) {
         friendlyMessage = "Koneksi internet bermasalah saat mengirim naskah. Periksa koneksi Anda lalu coba lagi.";
       } else if (
@@ -551,10 +551,10 @@ export default function KirimNaskah() {
                   />
                 </div>
 
-                {/* 5. Dropzone Upload File Naskah (PDF/DOCX maks 10MB) */}
+                {/* 5. Dropzone Upload File Naskah (PDF/DOCX/DOC maks 10MB) */}
                 <div>
                   <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                    Unggah File Naskah (PDF / DOCX) <span className="text-[#dc2626]">*</span>
+                    Unggah File Naskah (PDF / DOCX / DOC) <span className="text-[#dc2626]">*</span>
                   </label>
                   
                   <div
@@ -622,7 +622,7 @@ export default function KirimNaskah() {
                             Klik atau Seret Berkas Naskah ke Sini
                           </p>
                           <p className="text-[11px] text-gray-500 mt-0.5">
-                            Format file PDF atau DOCX (Maksimal 10MB)
+                            Format file PDF, DOCX, atau DOC (Maksimal 10MB)
                           </p>
                         </div>
                       </div>
